@@ -1,0 +1,266 @@
+/* ============================================
+   File Uploader Component v2.0 - Styles
+   + Crop Modal + Lightbox + Cancel + Retry
+   ============================================ */
+
+:root {
+    --fu-primary: #4361ee;
+    --fu-primary-light: #e8ecfd;
+    --fu-success: #06d6a0;
+    --fu-danger: #ef476f;
+    --fu-warning: #ffd166;
+    --fu-info: #118ab2;
+    --fu-dark: #073b4c;
+    --fu-gray: #6c757d;
+    --fu-light: #f8f9fa;
+    --fu-border: #dee2e6;
+    --fu-radius: 12px;
+    --fu-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    --fu-transition: all 0.3s ease;
+}
+
+/* ── Drop Zone ── */
+.fu-dropzone {
+    position: relative; border: 2px dashed var(--fu-border); border-radius: var(--fu-radius);
+    padding: 40px 20px; text-align: center; background: var(--fu-light);
+    transition: var(--fu-transition); cursor: pointer; min-height: 200px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+}
+.fu-dropzone:hover, .fu-dropzone.fu-dragover { border-color: var(--fu-primary); background: var(--fu-primary-light); transform: scale(1.01); }
+.fu-dropzone.fu-dragover { border-style: solid; box-shadow: 0 0 0 4px rgba(67,97,238,0.15); }
+.fu-dropzone-icon { font-size: 48px; color: var(--fu-primary); opacity: 0.7; transition: var(--fu-transition); }
+.fu-dropzone:hover .fu-dropzone-icon { opacity: 1; transform: translateY(-4px); }
+.fu-dropzone-text { font-size: 16px; color: var(--fu-dark); font-weight: 500; }
+.fu-dropzone-hint { font-size: 13px; color: var(--fu-gray); }
+.fu-dropzone input[type="file"] { display: none; }
+
+.fu-browse-btn {
+    display: inline-block; padding: 8px 24px; background: var(--fu-primary); color: #fff;
+    border-radius: 8px; font-size: 14px; font-weight: 500; cursor: pointer; transition: var(--fu-transition); border: none;
+}
+.fu-browse-btn:hover { background: #3651d4; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(67,97,238,0.3); }
+
+/* ── Preview ── */
+.fu-preview-area { margin-top: 20px; }
+.fu-preview-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px; margin-top: 12px; }
+
+.fu-preview-item {
+    position: relative; border-radius: var(--fu-radius); overflow: hidden;
+    background: #fff; border: 1px solid var(--fu-border); transition: var(--fu-transition); animation: fuFadeIn 0.3s ease;
+}
+@keyframes fuFadeIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+.fu-preview-item:hover { box-shadow: var(--fu-shadow); transform: translateY(-2px); }
+
+.fu-preview-thumb { width: 100%; height: 120px; object-fit: cover; display: block; background: var(--fu-light); cursor: pointer; }
+.fu-preview-icon-box { width: 100%; height: 120px; display: flex; align-items: center; justify-content: center; background: var(--fu-light); font-size: 40px; color: var(--fu-gray); }
+
+.fu-preview-info { padding: 8px 10px; }
+.fu-preview-name { font-size: 12px; font-weight: 500; color: var(--fu-dark); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; direction: ltr; }
+.fu-preview-size { font-size: 11px; color: var(--fu-gray); margin-top: 2px; }
+
+/* ── Preview Action Buttons ── */
+.fu-preview-actions {
+    position: absolute; top: 6px; right: 6px; display: flex; gap: 4px; z-index: 2; opacity: 0; transition: var(--fu-transition);
+}
+[dir="rtl"] .fu-preview-actions { right: auto; left: 6px; }
+.fu-preview-item:hover .fu-preview-actions { opacity: 1; }
+
+.fu-preview-action-btn {
+    width: 28px; height: 28px; border-radius: 50%; border: none; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; font-size: 13px; transition: var(--fu-transition);
+}
+
+.fu-preview-remove { width: 28px; height: 28px; border-radius: 50%; background: rgba(239,71,111,0.9); color: #fff; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 14px; transition: var(--fu-transition); }
+.fu-preview-remove:hover { background: var(--fu-danger); transform: scale(1.1); }
+
+.fu-crop-btn { background: rgba(67,97,238,0.9); color: #fff; }
+.fu-crop-btn:hover { background: var(--fu-primary); transform: scale(1.1); }
+
+.fu-cancel-btn { background: rgba(255,209,102,0.95); color: #333; }
+.fu-cancel-btn:hover { background: var(--fu-warning); transform: scale(1.1); }
+
+.fu-retry-btn { background: rgba(17,138,178,0.9); color: #fff; }
+.fu-retry-btn:hover { background: var(--fu-info); transform: scale(1.1); }
+
+/* ── Progress ── */
+.fu-progress-wrapper { position: absolute; bottom: 0; left: 0; right: 0; padding: 4px; background: rgba(255,255,255,0.9); }
+.fu-progress { height: 6px; border-radius: 3px; background: #e9ecef; overflow: hidden; }
+.fu-progress-bar { height: 100%; border-radius: 3px; background: linear-gradient(90deg, var(--fu-primary), var(--fu-success)); transition: width 0.3s ease; width: 0%; }
+.fu-progress-text { font-size: 11px; text-align: center; color: var(--fu-gray); margin-top: 2px; }
+
+/* ── Status Overlay ── */
+.fu-preview-overlay { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; z-index: 1; }
+.fu-preview-overlay.fu-success { background: rgba(6,214,160,0.15); }
+.fu-preview-overlay.fu-error { background: rgba(239,71,111,0.15); }
+.fu-preview-overlay.fu-cancelled { background: rgba(255,209,102,0.15); }
+.fu-status-icon { font-size: 32px; }
+.fu-status-icon.fu-success { color: var(--fu-success); }
+.fu-status-icon.fu-error { color: var(--fu-danger); }
+.fu-status-icon.fu-cancelled { color: var(--fu-warning); }
+
+/* ── Global Progress ── */
+.fu-global-progress { margin-top: 16px; display: none; }
+.fu-global-progress.active { display: block; }
+.fu-global-progress .progress { height: 10px; border-radius: 5px; }
+.fu-global-progress .progress-bar { background: linear-gradient(90deg, var(--fu-primary), var(--fu-success)); transition: width 0.3s ease; }
+.fu-global-stats { display: flex; justify-content: space-between; font-size: 13px; color: var(--fu-gray); margin-top: 6px; }
+
+/* ── Messages ── */
+.fu-message { padding: 12px 16px; border-radius: 8px; margin-top: 12px; font-size: 14px; display: flex; align-items: center; gap: 10px; animation: fuSlideDown 0.3s ease; }
+@keyframes fuSlideDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+.fu-message-success { background: #d1fae5; color: #065f46; border: 1px solid #a7f3d0; }
+.fu-message-error   { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+.fu-message-warning { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+.fu-message-info    { background: #dbeafe; color: #1e40af; border: 1px solid #93c5fd; }
+
+/* ── Buttons ── */
+.fu-actions { margin-top: 16px; display: flex; gap: 10px; flex-wrap: wrap; }
+.fu-btn-upload { padding: 10px 28px; background: var(--fu-primary); color: #fff; border: none; border-radius: 8px; font-size: 15px; font-weight: 500; cursor: pointer; transition: var(--fu-transition); display: inline-flex; align-items: center; gap: 8px; }
+.fu-btn-upload:hover:not(:disabled) { background: #3651d4; transform: translateY(-1px); }
+.fu-btn-upload:disabled { opacity: 0.5; cursor: not-allowed; }
+.fu-btn-clear { padding: 10px 28px; background: #fff; color: var(--fu-danger); border: 1px solid var(--fu-danger); border-radius: 8px; font-size: 15px; cursor: pointer; transition: var(--fu-transition); display: inline-flex; align-items: center; gap: 8px; }
+.fu-btn-clear:hover { background: var(--fu-danger); color: #fff; }
+
+/* ══════════════════════════════════════════
+   Crop Modal
+   ══════════════════════════════════════════ */
+.fu-crop-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 10000;
+    display: flex; align-items: center; justify-content: center; padding: 20px;
+}
+
+.fu-crop-modal {
+    background: #fff; border-radius: 16px; max-width: 700px; width: 100%;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3); animation: fuModalIn 0.3s ease;
+}
+@keyframes fuModalIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+
+.fu-crop-header { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; border-bottom: 1px solid var(--fu-border); }
+.fu-crop-header h5 { margin: 0; font-size: 16px; color: var(--fu-dark); }
+.fu-crop-close { background: none; border: none; font-size: 24px; cursor: pointer; color: var(--fu-gray); padding: 0; line-height: 1; }
+.fu-crop-close:hover { color: var(--fu-danger); }
+
+.fu-crop-body { padding: 20px; display: flex; justify-content: center; }
+
+.fu-crop-canvas-wrapper {
+    position: relative; display: inline-block; line-height: 0; user-select: none;
+    border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+.fu-crop-canvas-wrapper canvas { display: block; }
+
+.fu-crop-selection {
+    position: absolute; border: 2px solid #fff; box-shadow: 0 0 0 9999px rgba(0,0,0,0.45), 0 0 8px rgba(0,0,0,0.3);
+    cursor: move; border-radius: 2px;
+}
+.fu-crop-selection::after {
+    content: ''; position: absolute; bottom: -4px; right: -4px;
+    width: 14px; height: 14px; background: #fff; border-radius: 50%;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.3); cursor: nwse-resize;
+}
+[dir="rtl"] .fu-crop-selection::after { right: auto; left: -4px; cursor: nesw-resize; }
+
+.fu-crop-footer { display: flex; justify-content: flex-end; gap: 10px; padding: 16px 20px; border-top: 1px solid var(--fu-border); }
+
+/* ══════════════════════════════════════════
+   Lightbox
+   ══════════════════════════════════════════ */
+.fu-lightbox-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.92); z-index: 10001;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 40px;
+    cursor: pointer;
+}
+
+.fu-lightbox-close {
+    position: absolute; top: 16px; right: 20px; background: none; border: none;
+    color: #fff; font-size: 36px; cursor: pointer; opacity: 0.7; transition: var(--fu-transition);
+    z-index: 2; line-height: 1;
+}
+[dir="rtl"] .fu-lightbox-close { right: auto; left: 20px; }
+.fu-lightbox-close:hover { opacity: 1; transform: scale(1.1); }
+
+.fu-lightbox-content { max-width: 90vw; max-height: 80vh; cursor: default; animation: fuLightboxIn 0.3s ease; }
+@keyframes fuLightboxIn { from { opacity: 0; transform: scale(0.85); } to { opacity: 1; transform: scale(1); } }
+.fu-lightbox-content img { max-width: 100%; max-height: 80vh; object-fit: contain; border-radius: 8px; box-shadow: 0 4px 30px rgba(0,0,0,0.4); }
+
+.fu-lightbox-info {
+    margin-top: 16px; color: rgba(255,255,255,0.8); font-size: 14px; text-align: center;
+    max-width: 600px; word-break: break-all;
+}
+
+/* ══════════════════════════════════════════
+   Gallery
+   ══════════════════════════════════════════ */
+.fu-gallery { margin-top: 30px; }
+.fu-gallery-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+.fu-gallery-filters { display: flex; gap: 8px; flex-wrap: wrap; }
+.fu-filter-btn { padding: 6px 16px; border-radius: 20px; border: 1px solid var(--fu-border); background: #fff; color: var(--fu-gray); font-size: 13px; cursor: pointer; transition: var(--fu-transition); }
+.fu-filter-btn:hover, .fu-filter-btn.active { background: var(--fu-primary); color: #fff; border-color: var(--fu-primary); }
+
+.fu-gallery-search { position: relative; }
+.fu-gallery-search input { padding: 8px 16px 8px 36px; border: 1px solid var(--fu-border); border-radius: 20px; font-size: 13px; width: 220px; transition: var(--fu-transition); }
+[dir="rtl"] .fu-gallery-search input { padding: 8px 36px 8px 16px; }
+.fu-gallery-search input:focus { outline: none; border-color: var(--fu-primary); box-shadow: 0 0 0 3px rgba(67,97,238,0.1); }
+.fu-gallery-search i { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--fu-gray); font-size: 14px; }
+[dir="rtl"] .fu-gallery-search i { left: auto; right: 12px; }
+
+.fu-gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 16px; }
+.fu-gallery-item { position: relative; border-radius: var(--fu-radius); overflow: hidden; background: #fff; border: 1px solid var(--fu-border); cursor: pointer; transition: var(--fu-transition); }
+.fu-gallery-item:hover { box-shadow: var(--fu-shadow); transform: translateY(-3px); }
+.fu-gallery-item.selected { border-color: var(--fu-primary); box-shadow: 0 0 0 3px rgba(67,97,238,0.2); }
+.fu-gallery-thumb { width: 100%; height: 150px; object-fit: cover; display: block; cursor: pointer; }
+.fu-gallery-file-icon { width: 100%; height: 150px; display: flex; align-items: center; justify-content: center; background: var(--fu-light); font-size: 48px; }
+.fu-gallery-item-info { padding: 10px 12px; }
+.fu-gallery-item-name { font-size: 13px; font-weight: 500; color: var(--fu-dark); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fu-gallery-item-meta { font-size: 11px; color: var(--fu-gray); margin-top: 3px; display: flex; justify-content: space-between; }
+
+.fu-gallery-item-delete {
+    position: absolute; top: 8px; right: 8px; width: 30px; height: 30px; border-radius: 50%;
+    background: rgba(239,71,111,0.9); color: #fff; border: none; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; opacity: 0; transition: var(--fu-transition);
+}
+[dir="rtl"] .fu-gallery-item-delete { right: auto; left: 8px; }
+.fu-gallery-item:hover .fu-gallery-item-delete { opacity: 1; }
+
+/* ── Gallery Action Buttons (view, download, delete) ── */
+.fu-gallery-item-actions {
+    position: absolute; top: 8px; right: 8px; display: flex; gap: 5px; opacity: 0; transition: var(--fu-transition); z-index: 2;
+}
+[dir="rtl"] .fu-gallery-item-actions { right: auto; left: 8px; }
+.fu-gallery-item:hover .fu-gallery-item-actions { opacity: 1; }
+.fu-gallery-action-btn {
+    width: 30px; height: 30px; border-radius: 50%; border: none; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; font-size: 13px;
+    transition: var(--fu-transition); text-decoration: none; color: #fff;
+}
+.fu-gallery-btn-view { background: rgba(67,97,238,0.9); }
+.fu-gallery-btn-view:hover { background: var(--fu-primary); transform: scale(1.1); }
+.fu-gallery-btn-download { background: rgba(6,214,160,0.9); }
+.fu-gallery-btn-download:hover { background: var(--fu-success); transform: scale(1.1); color: #fff; }
+.fu-gallery-btn-delete { background: rgba(239,71,111,0.9); }
+.fu-gallery-btn-delete:hover { background: var(--fu-danger); transform: scale(1.1); }
+
+/* ── Dropzone Info (formats + size) ── */
+.fu-dropzone-info { margin-top: 10px; display: flex; flex-direction: column; gap: 4px; }
+.fu-dropzone-formats { font-size: 12px; color: var(--fu-gray); display: flex; align-items: center; gap: 5px; }
+.fu-dropzone-formats i { color: var(--fu-primary); font-size: 13px; }
+.fu-dropzone-formats b { color: var(--fu-dark); font-weight: 600; }
+
+/* ── Pagination ── */
+.fu-pagination { display: flex; justify-content: center; gap: 4px; margin-top: 24px; }
+.fu-page-btn { padding: 6px 12px; border: 1px solid var(--fu-border); background: #fff; border-radius: 6px; cursor: pointer; font-size: 13px; transition: var(--fu-transition); }
+.fu-page-btn:hover, .fu-page-btn.active { background: var(--fu-primary); color: #fff; border-color: var(--fu-primary); }
+
+/* ── Empty ── */
+.fu-empty { text-align: center; padding: 60px 20px; color: var(--fu-gray); }
+.fu-empty i { font-size: 64px; opacity: 0.3; display: block; margin-bottom: 16px; }
+
+/* ── Responsive ── */
+@media (max-width: 576px) {
+    .fu-dropzone { padding: 24px 16px; min-height: 150px; }
+    .fu-preview-grid { grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 10px; }
+    .fu-gallery-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+    .fu-gallery-header { flex-direction: column; align-items: stretch; }
+    .fu-gallery-search input { width: 100%; }
+    .fu-crop-modal { border-radius: 12px; margin: 10px; }
+    .fu-lightbox-overlay { padding: 20px; }
+}
